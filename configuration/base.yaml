@@ -1,0 +1,52 @@
+webhook_port: 6666
+source_url: "http://192.168.1.171:3000"
+check_interval_secs: 5
+monitoring_items:
+  - name: "vacuum_science_cell"
+    type: vacuum
+    display_name: "Vacuum Science Cell"
+  - name: "vacuum_zeeman_slower"
+    type: vacuum
+    display_name: "Vacuum Zeeman Slower"
+  - name: "vacuum_2d_mot"
+    type: vacuum
+    display_name: "Vacuum 2D MOT"
+  - name: "vacuum_3d_mot"
+    type: vacuum
+    display_name: "Vacuum 3D MOT"
+  - name: "flow_2d_push"
+    type: flow
+    display_name: "Flow 2D Push"
+  - name: "flow_fast"
+    type: flow
+    display_name: "Flow FAST"
+  - name: "flow_feshbach"
+    type: flow
+    display_name: "Flow Feshbach"
+  - name: "flow_levitation"
+    type: flow
+    display_name: "Flow Levitation"
+  - name: "flow_mag_trans_13"
+    type: flow
+    display_name: "Flow Mag Trans 13"
+  - name: "flow_mag_trans_14"
+    type: flow
+    display_name: "Flow Mag Trans 14"
+  - name: "flow_mag_trans_16"
+    type: flow
+    display_name: "Flow Mag Trans 16"
+  - name: "flow_mag_trans_bottom"
+    type: flow
+    display_name: "Flow Mag Trans Bottom"
+  - name: "flow_mag_trans_top"
+    type: flow
+    display_name: "Flow Mag Trans Top"
+  - name: "flow_qp"
+    type: flow
+    display_name: "Flow QP"
+  - name: "flow_zeeman_slower"
+    type: flow
+    display_name: "Flow Zeeman Slower"
+  - name: "temperature_mag_trans_top"
+    type: temperature
+    display_name: "Temperature Mag Trans Top"

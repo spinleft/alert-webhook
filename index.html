@@ -1,0 +1,108 @@
+<!--
+ * @Author: spinleft spinleftgit@gmail.com
+ * @Date: 2025-04-17 04:39:57
+ * @LastEditors: spinleft spinleftgit@gmail.com
+ * @LastEditTime: 2025-06-11 00:26:14
+ * @FilePath: \daq-data-server\index.html
+ * @Description: 
+ * 
+ * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>警报控制</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* 停用状态按钮样式 */
+        .disabled {
+            background-color: #808080;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>警报控制</h1>
+    <!-- 原有解除警报按钮 -->
+    <button onclick="resolveIssue()">解除警报</button>
+    <!-- 动态状态切换按钮 -->
+    <!-- BUTTON_PLACEHOLDER -->
+    <button onclick="healthCheck()">功能测试</button>
+    <script>
+        // 用于手动切换状态的函数
+        function toggleActivation() {
+            const btn = document.getElementById("toggleBtn");
+            if (btn.innerText === "启用中") {
+                btn.innerText = "停用中";
+                btn.classList.add("disabled");
+                fetch('/inactivate', { method: 'POST' })
+                    .then(response => response.text())
+                    .then(data => { console.log('Inactivate response: ' + data); })
+                    .catch(error => { console.error('Error:', error); });
+            } else {
+                btn.innerText = "启用中";
+                btn.classList.remove("disabled");
+                fetch('/activate', { method: 'POST' })
+                    .then(response => response.text())
+                    .then(data => { console.log('Activate response: ' + data); })
+                    .catch(error => { console.error('Error:', error); });
+            }
+        }
+
+        // 定时查询后端 alarm_running 的状态并更新按钮显示
+        function updateButtonStatus() {
+            fetch('/activation_state')
+                .then(response => response.json())
+                .then(data => {
+                    const btn = document.getElementById("toggleBtn");
+                    if (data.alarm_running) {
+                        btn.innerText = "启用中";
+                        btn.classList.remove("disabled");
+                    } else {
+                        btn.innerText = "停用中";
+                        btn.classList.add("disabled");
+                    }
+                })
+                .catch(error => { console.error('Error fetching state:', error); });
+        }
+
+        // 每隔 2 秒调用一次状态更新
+        setInterval(updateButtonStatus, 2000);
+
+        // 初次加载的时候调用一次
+        updateButtonStatus();
+
+        function resolveIssue() {
+            fetch('/resolve', {method: 'POST'})
+                .then(response => response.text())
+                .then(data => { console.log('Response: ' + data); })
+                .catch(error => { console.error('Error:', error); });
+        }
+        function healthCheck() {
+            fetch('/health_check', {method: 'GET'});
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+/target/
+
+# Rust
+**/*.rs.bk
+Cargo.lock
+
+# Node / Vite (frontend)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment files (keep templates if you have them)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Coverage / test outputs
+coverage/
+.nyc_output/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
