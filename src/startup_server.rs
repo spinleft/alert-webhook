@@ -2,7 +2,7 @@ use crate::app_state::AppState;
 use crate::configuration::Settings;
 use crate::routes::{
     activate, activate_type, health_check, inactivate, inactivate_type, list_alerts,
-    list_all_alerts, resolve, state, webhook,
+    list_all_alerts, resolve, resolve_all, state, webhook,
 };
 use actix_cors::Cors;
 use actix_web::dev::Server;
@@ -67,6 +67,10 @@ pub fn run(listener: TcpListener, app_state: Arc<AppState>) -> Result<Server, st
             .route(
                 "/api/items/{name}/alerts/resolve",
                 actix_web::web::post().to(resolve),
+            )
+            .route(
+                "/api/alerts/resolve",
+                actix_web::web::post().to(resolve_all),
             )
             .route(
                 "/api/items/{name}/activate",

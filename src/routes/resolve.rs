@@ -17,3 +17,8 @@ pub async fn resolve(
     }
     response
 }
+
+pub async fn resolve_all(app_state: actix_web::web::Data<Arc<AppState>>) -> HttpResponse {
+    app_state.set_gpio_pin_low();
+    HttpResponse::Ok().json(serde_json::json!({"gpio": "set_low"}))
+}

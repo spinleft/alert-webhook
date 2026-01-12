@@ -177,6 +177,22 @@ function App() {
     await loadStatus();
   };
 
+  const resolveAlerts = async () => {
+    try {
+      const res = await fetch('/api/alerts/resolve', { method: 'POST' });
+      if (!res.ok) {
+        const json = (await res.json().catch(() => null)) as { error?: string } | null;
+        const message = json?.error ?? 'Failed to resolve alert';
+        window.alert(message);
+        return;
+      }
+      await Promise.all([loadStatus(), loadHistory(historyPage)]);
+      setBackendError(false);
+    } catch (err) {
+      setBackendError(true);
+    }
+  };
+
   const activeCount = useMemo(
     () => status?.items.filter((i) => i.currently_alerting).length ?? 0,
     [status]
@@ -223,6 +239,9 @@ function App() {
           <Badge tone={activeCount > 0 ? 'danger' : 'success'} label={`${activeCount} active alerts`} />
           <Badge tone="muted" label={`${status?.items.length ?? 0} items`} />
         </div>
+        <button className="solid" onClick={resolveAlerts}>
+          Resolve Alert
+        </button>
         <button
           className="solid"
           onClick={() => {
